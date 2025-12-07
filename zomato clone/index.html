@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zomato Clone – Full Navbar + Responsive</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: #ffffff;
+        }
+
+        /* --------------------------- NAVBAR --------------------------- */
+        .navbar{
+            width: 100%;
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 1px solid #eee;
+            z-index: 999;
+        }
+        .logo{
+            font-size: 28px;
+            font-weight: 700;
+            color: #e23744;
+        }
+        .nav-links{
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a{
+            text-decoration: none;
+            color: #444;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .menu-icon{
+            font-size: 30px;
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu{
+            display: none;
+            flex-direction: column;
+            background: white;
+            padding: 20px;
+            gap: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .mobile-menu a{
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+        }
+
+        /* --------------------------- HERO SECTION --------------------------- */
+        .hero{
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .hero h1{
+            font-size: 35px;
+            font-weight: 700;
+            color: #333;
+        }
+        .search-box{
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .search-box input{
+            width: 80%;
+            max-width: 400px;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        /* ------------------- CATEGORY STRIP ------------------- */
+        .categories{
+            display: flex;
+            overflow-x: auto;
+            gap: 18px;
+            padding: 15px;
+        }
+        .category-card{
+            min-width: 110px;
+            text-align: center;
+        }
+        .category-card img{
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .category-card p{
+            margin-top: 8px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        /* ----------------- RESTAURANT CARDS ----------------- */
+        .restaurants{
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .restaurant-card{
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .restaurant-card img{
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .restaurant-info{
+            padding: 12px;
+        }
+        .restaurant-info h3{
+            font-size: 18px;
+        }
+        .restaurant-info p{
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* ----------------- MOBILE BOTTOM NAV ----------------- */
+        .bottom-nav{
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            border-top: 1px solid #ddd;
+            display: none;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+        .bottom-nav div{
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* ------------------- RESPONSIVE ------------------- */
+        @media(max-width: 768px){
+            .nav-links{
+                display: none;
+            }
+            .menu-icon{
+                display: block;
+            }
+            .bottom-nav{
+                display: flex;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- -------- NAVBAR -------- -->
+    <div class="navbar">
+        <div class="logo">Zomato</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Order</a>
+            <a href="dining.html">Dining</a>
+            <a href="nightlife.html">Nightlife</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        </div>
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="order.html">Order</a>
+        <a href="dining.html">Dining</a>
+        <a href="nightlife.html">Nightlife</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Sign Up</a>
+    </div>
+
+    <!-- -------- HERO -------- -->
+    <div class="hero">
+        <h1>Discover the best food & drinks</h1>
+        <div class="search-box">
+            <input type="text" placeholder="Search for restaurants, cuisines...">
+        </div>
+    </div>
+
+    <!-- -------- CATEGORIES -------- -->
+    <div class="categories">
+        <div class="category-card">
+            <img src=" https://www.foodandwine.com/recipes/tomato-mozzarella-pizza " />
+            <p>Pizza</p>
+        </div>
+        <div class="category-card">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=300" />
+            <p>Burger</p>
+        </div>
+        <div class="category-card">
+            <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=300" />
+            <p>Chicken</p>
+        </div>
+        <div class="category-card">
+            <img src="https://images.unsplash.com/photo-1546069901-eacef0df6022?auto=format&fit=crop&w=300" />
+            <p>Healthy</p>
+        </div>
+        <div class="category-card">
+            <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=300" />
+            <p>Desserts</p>
+        </div>
+    </div>
+
+    <!-- -------- RESTAURANTS -------- -->
+    <div class="restaurants">
+        <div class="restaurant-card">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500" />
+            <div class="restaurant-info">
+                <h3>Food Planet</h3>
+                <p>Fast Food, Snacks</p>
+            </div>
+        </div>
+
+        <div class="restaurant-card">
+            <img src="https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=500" />
+            <div class="restaurant-info">
+                <h3>Burger House</h3>
+                <p>Burgers, Fries</p>
+            </div>
+        </div>
+
+        <div class="restaurant-card">
+            <img src="https://images.unsplash.com/photo-1604909052854-62c98c138f5f?auto=format&fit=crop&w=500" />
+            <div class="restaurant-info">
+                <h3>Pizza Town</h3>
+                <p>Italian, Pizza</p>
+            </div>
+        </div>
+
+        <div class="restaurant-card">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500" />
+            <div class="restaurant-info">
+                <h3>Green Bowl</h3>
+                <p>Healthy, Salads</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- -------- MOBILE BOTTOM NAV -------- -->
+    <div class="bottom-nav">
+        <div>Home</div>
+        <div>Order</div>
+        <div>Go Out</div>
+        <div>Profile</div>
+    </div>
+
+    <!-- JS for Mobile Menu -->
+    <script>
+        function toggleMenu(){
+            const menu = document.getElementById("mobileMenu");
+            menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+        }
+    </script>
+
+</body>
+</html>

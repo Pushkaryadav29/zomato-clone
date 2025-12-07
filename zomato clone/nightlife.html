@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato | Nightlife</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+            background:#f8f8f8;
+        }
+
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px 30px;
+            background:white;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+            position:sticky;
+            top:0;
+        }
+        .navbar h2{
+            color:#e23744;
+            margin:0;
+            font-size:30px;
+        }
+        .nav-links a{
+            margin-left:20px;
+            text-decoration:none;
+            color:#333;
+            font-size:18px;
+        }
+        .nav-links a:hover{
+            color:#e23744;
+        }
+
+        .section{
+            max-width:1200px;
+            margin:auto;
+            padding:20px;
+        }
+        h1{
+            margin:20px 0;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+            gap:25px;
+        }
+        .card{
+            background:white;
+            border-radius:12px;
+            overflow:hidden;
+            box-shadow:0 3px 10px rgba(0,0,0,0.1);
+        }
+        .card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+        }
+        .card h3{
+            padding:10px 15px;
+            margin:0;
+        }
+        .card p{
+            padding:0 15px 15px;
+            color:#555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>Zomato</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Order</a>
+            <a href="dining.html">Dining</a>
+            <a href="nightlife.html">Nightlife</a>
+        </div>
+    </div>
+
+    <div class="section">
+        <h1>Nightlife & Clubs</h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://source.unsplash.com/600x400/?club,party" alt="">
+                <h3>Club Infinity</h3>
+                <p>Dance, lights & top DJs for your perfect night outing.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://source.unsplash.com/600x400/?bar,nightlife" alt="">
+                <h3>Bar Velvet</h3>
+                <p>Best cocktails & live music every night.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://source.unsplash.com/600x400/?dj,party" alt="">
+                <h3>DJ Heaven</h3>
+                <p>Feel the beats with an amazing sound environment.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://source.unsplash.com/600x400/?wine,bar" alt="">
+                <h3>Wine & Dine</h3>
+                <p>Perfect for relaxing evenings and classy vibes.</p>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
